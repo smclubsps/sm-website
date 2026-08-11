@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Higher Nitec in Sport Management | ITE</title>
+    <title>Higher Nitec in Sport Management | The Elite Hub</title>
     <!-- Google Fonts for Bold Athletic Typography -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,13 +19,15 @@
         }
 
         :root {
-            --black: #000000;
+            --black: #050505;
             --white: #ffffff;
             --yellow: #FFE600; /* High-Visibility Electric Yellow */
-            --gray-100: #1a1a1a;
-            --gray-200: #262626;
+            --gray-100: #121212;
+            --gray-200: #1c1c1c;
+            --gray-300: #2a2a2a;
             --gray-400: #a3a3a3;
-            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            --glow: 0 0 20px rgba(255, 230, 0, 0.2);
+            --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
         html {
@@ -44,19 +46,26 @@
             color: var(--black);
         }
 
+        /* --- STYLISH SCROLLBAR --- */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--black); }
+        ::-webkit-scrollbar-thumb { background: var(--gray-300); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--yellow); }
+
         /* --- NAVIGATION --- */
         nav {
             position: fixed;
             top: 0;
             width: 100%;
-            background-color: rgba(0, 0, 0, 0.9);
-            backdrop-filter: blur(10px);
+            background-color: rgba(5, 5, 5, 0.95);
+            backdrop-filter: blur(12px);
             border-bottom: 2px solid var(--yellow);
             z-index: 1000;
             display: flex;
             justify-content: space-between;
             align-items: center;
             padding: 1.2rem 10%;
+            box-shadow: var(--glow);
         }
 
         .logo {
@@ -66,14 +75,12 @@
             text-transform: uppercase;
         }
 
-        .logo span {
-            color: var(--yellow);
-        }
+        .logo span { color: var(--yellow); }
 
         .nav-links {
             display: flex;
             list-style: none;
-            gap: 2rem;
+            gap: 1.5rem;
         }
 
         .nav-links a {
@@ -88,10 +95,7 @@
             transition: var(--transition);
         }
 
-        .nav-links a:hover {
-            color: var(--yellow);
-        }
-
+        .nav-links a:hover { color: var(--yellow); }
         .nav-links a::after {
             content: '';
             position: absolute;
@@ -102,20 +106,43 @@
             background-color: var(--yellow);
             transition: var(--transition);
         }
+        .nav-links a:hover::after { width: 100%; }
 
-        .nav-links a:hover::after {
-            width: 100%;
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--yellow);
+            font-size: 1.8rem;
+            cursor: pointer;
+        }
+
+        @media (max-width: 1024px) {
+            .mobile-toggle { display: block; }
+            .nav-links {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: var(--black);
+                flex-direction: column;
+                padding: 1.5rem 10%;
+                border-bottom: 2px solid var(--yellow);
+                display: none;
+            }
+            .nav-links.show { display: flex; }
         }
 
         /* --- HERO SECTION --- */
         .hero {
-            min-height: 90vh;
+            min-height: 100vh;
             display: flex;
             flex-direction: column;
             justify-content: center;
             padding: 0 10%;
             border-bottom: 2px solid var(--gray-200);
-            padding-top: 100px;
+            padding-top: 120px;
+            background: radial-gradient(circle at 80% 50%, rgba(255, 230, 0, 0.05) 0%, transparent 50%);
         }
 
         .hero-tag {
@@ -126,16 +153,17 @@
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 2px;
-            padding: 4px 12px;
+            padding: 6px 16px;
             margin-bottom: 1.5rem;
             width: fit-content;
+            clip-path: polygon(0% 0%, 95% 0%, 100% 100%, 0% 100%);
         }
 
         .hero h1 {
-            font-size: 5rem;
+            font-size: clamp(3rem, 7vw, 6rem);
             font-weight: 700;
-            line-height: 0.95;
-            letter-spacing: -2px;
+            line-height: 0.9;
+            letter-spacing: -3px;
             text-transform: uppercase;
             margin-bottom: 2rem;
         }
@@ -145,42 +173,63 @@
             -webkit-text-stroke: 2px var(--yellow);
         }
 
+        .hero-actions {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background-color: var(--yellow);
+            color: var(--black);
+            font-weight: 700;
+            border: 2px solid var(--yellow);
+            padding: 14px 28px;
+            text-transform: uppercase;
+            cursor: pointer;
+            letter-spacing: 1px;
+            transition: var(--transition);
+        }
+
+        .btn-primary:hover {
+            background-color: transparent;
+            color: var(--yellow);
+            box-shadow: var(--glow);
+        }
+
         .hero-meta {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
             gap: 2rem;
-            margin-top: 2rem;
+            margin-top: 1rem;
+            background-color: var(--gray-100);
+            padding: 2rem;
+            border: 1px solid var(--gray-200);
         }
 
-        .meta-item {
-            border-left: 3px solid var(--yellow);
-            padding-left: 1rem;
-        }
-
-        .meta-label {
-            font-size: 0.8rem;
-            color: var(--gray-400);
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
-        .meta-value {
-            font-size: 1.2rem;
-            font-weight: 700;
-        }
+        .meta-item { border-left: 3px solid var(--yellow); padding-left: 1rem; }
+        .meta-label { font-size: 0.8rem; color: var(--gray-400); text-transform: uppercase; letter-spacing: 1px; }
+        .meta-value { font-size: 1.3rem; font-weight: 700; color: var(--white); }
 
         /* --- GENERAL STRUCTURE --- */
-        section {
-            padding: 6rem 10%;
-            border-bottom: 1px solid var(--gray-200);
+        section { padding: 6rem 10%; border-bottom: 1px solid var(--gray-200); }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+            gap: 1.5rem;
         }
 
         .section-title {
-            font-size: 2.8rem;
+            font-size: clamp(2rem, 4vw, 3rem);
             text-transform: uppercase;
             font-weight: 700;
             letter-spacing: -1px;
-            margin-bottom: 3rem;
             display: flex;
             align-items: center;
             gap: 1rem;
@@ -190,658 +239,584 @@
             content: '';
             display: inline-block;
             width: 12px;
-            height: 35px;
+            height: 40px;
             background-color: var(--yellow);
         }
 
-        /* --- MODULES TABS & GRID --- */
-        .category-tab-buttons {
-            display: flex;
-            gap: 1rem;
-            margin-bottom: 2rem;
+        /* --- HUD CALCULATORS & INTERACTIVE ELEMENTS --- */
+        .hud-card {
+            background-color: var(--gray-100);
+            border: 1px solid var(--gray-200);
+            padding: 2.5rem;
+            border-radius: 2px;
+            position: relative;
         }
+
+        .calc-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2.5rem;
+        }
+
+        @media (max-width: 768px) { .calc-grid { grid-template-columns: 1fr; } }
+
+        .calc-input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .calc-input-group label {
+            text-transform: uppercase;
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: var(--yellow);
+        }
+
+        .calc-select, .calc-input {
+            padding: 1rem;
+            background-color: var(--gray-200);
+            border: 1px solid var(--gray-300);
+            color: var(--white);
+            font-size: 1rem;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .calc-select:focus, .calc-input:focus { border-color: var(--yellow); }
+
+        .calc-result-box {
+            background-color: var(--black);
+            border: 1px solid var(--gray-300);
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            border-left: 4px solid var(--yellow);
+        }
+
+        .result-status {
+            font-size: 1.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+
+        /* --- MODULE MATRIX WITH DYNAMIC METRICS --- */
+        .search-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 1.2rem;
+            background-color: var(--gray-100);
+            border: 1px solid var(--gray-200);
+            color: var(--white);
+            font-size: 1rem;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .search-input:focus { border-color: var(--yellow); box-shadow: var(--glow); }
+
+        .search-metrics {
+            margin-top: 0.5rem;
+            font-size: 0.85rem;
+            color: var(--gray-400);
+            text-transform: uppercase;
+        }
+
+        .category-tab-buttons { display: flex; gap: 1rem; margin-bottom: 2rem; flex-wrap: wrap; }
 
         .cat-btn {
             background-color: var(--gray-100);
             border: 1px solid var(--gray-200);
             color: var(--white);
             padding: 1rem 2rem;
-            font-size: 1rem;
+            font-size: 0.9rem;
             font-weight: 700;
             text-transform: uppercase;
             cursor: pointer;
             transition: var(--transition);
         }
 
-        .cat-btn.active, .cat-btn:hover {
-            background-color: var(--yellow);
-            color: var(--black);
-            border-color: var(--yellow);
-        }
+        .cat-btn.active, .cat-btn:hover { background-color: var(--yellow); color: var(--black); border-color: var(--yellow); }
 
         .modules-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
             gap: 1.5rem;
         }
 
-        .module-group {
-            display: none;
-        }
-
-        .module-group.active {
-            display: grid;
-            animation: fadeIn 0.4s ease forwards;
-        }
+        .module-group { display: none; }
+        .module-group.active { display: grid; animation: fadeIn 0.4s ease forwards; }
 
         .module-card {
             background-color: var(--gray-100);
             border: 1px solid var(--gray-200);
-            padding: 2rem;
-            position: relative;
+            padding: 2.5rem;
             transition: var(--transition);
             display: flex;
             flex-direction: column;
             justify-content: space-between;
+            border-right: 2px solid transparent;
         }
 
         .module-card:hover {
             border-color: var(--yellow);
-            transform: translateY(-3px);
+            border-right: 4px solid var(--yellow);
+            transform: translateY(-4px);
         }
 
-        .module-card h3 {
-            font-size: 1.3rem;
-            text-transform: uppercase;
-            margin-bottom: 1rem;
-            color: var(--yellow);
-        }
+        .module-card h3 { font-size: 1.3rem; text-transform: uppercase; margin-bottom: 1rem; color: var(--white); }
+        .module-card p { color: var(--gray-400); font-size: 0.95rem; line-height: 1.6; }
+        .module-tag { font-size: 0.75rem; text-transform: uppercase; color: var(--yellow); font-weight: 700; margin-top: 1.5rem; }
 
-        .module-card p {
-            color: var(--gray-400);
-            font-size: 0.95rem;
-            line-height: 1.5;
-        }
-
-        /* --- SYLLABUS OUTCOMES & PDF --- */
-        .syllabus-grid {
+        /* --- DYNAMIC INTERACTIVE SCHEDULE STRATEGY --- */
+        .planner-matrix {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 1.5rem;
-        }
-
-        .syllabus-card {
-            background-color: var(--gray-100);
-            border: 1px solid var(--gray-200);
-            padding: 2rem;
-            border-top: 3px solid var(--yellow);
-        }
-
-        .syllabus-card h3 {
-            text-transform: uppercase;
-            font-size: 1.3rem;
-            margin-bottom: 1rem;
-        }
-
-        .syllabus-list {
-            list-style: none;
-        }
-
-        .syllabus-list li {
-            position: relative;
-            padding-left: 1.5rem;
-            margin-bottom: 0.8rem;
-            color: var(--gray-400);
-            font-size: 0.95rem;
-        }
-
-        .syllabus-list li::before {
-            content: '➔';
-            position: absolute;
-            left: 0;
-            color: var(--yellow);
-        }
-
-        .pdf-links {
-            margin-top: 1.5rem;
-            display: flex;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
             gap: 1rem;
-            flex-wrap: wrap;
-        }
-
-        .pdf-btn {
-            display: inline-block;
-            background: transparent;
-            border: 1px solid var(--yellow);
-            color: var(--yellow);
-            padding: 8px 16px;
-            font-size: 0.8rem;
-            text-transform: uppercase;
-            font-weight: 700;
-            text-decoration: none;
-            transition: var(--transition);
-        }
-
-        .pdf-btn:hover {
-            background-color: var(--yellow);
-            color: var(--black);
-        }
-
-        /* --- REPUTABLE ENTRY REQUIREMENTS --- */
-        .requirement-box {
-            background-color: var(--gray-100);
-            border: 1px solid var(--gray-200);
-            padding: 3rem;
-        }
-
-        .req-split {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 3rem;
-        }
-
-        @media (max-width: 768px) {
-            .req-split { grid-template-columns: 1fr; gap: 2rem; }
-        }
-
-        .req-title {
-            font-size: 1.4rem;
-            text-transform: uppercase;
-            border-bottom: 2px solid var(--yellow);
-            padding-bottom: 0.5rem;
-            margin-bottom: 1rem;
-            font-weight: 700;
-        }
-
-        .req-list {
-            list-style: none;
-        }
-
-        .req-list li {
-            margin-bottom: 0.5rem;
-            color: var(--gray-400);
-        }
-
-        .req-list strong {
-            color: var(--white);
-        }
-
-        .important-note {
             margin-top: 2rem;
-            border-left: 4px solid var(--yellow);
+        }
+
+        .planner-slot {
             background-color: var(--gray-200);
-            padding: 1.5rem;
-        }
-
-        .important-note h4 {
-            color: var(--yellow);
-            text-transform: uppercase;
-            margin-bottom: 0.5rem;
-        }
-
-        .important-note p {
-            font-size: 0.95rem;
-            color: var(--gray-400);
-        }
-
-        /* --- EVENTS TIMELINE --- */
-        .events-timeline {
-            display: flex;
-            flex-direction: column;
-            gap: 1.5rem;
-        }
-
-        .event-card {
-            display: grid;
-            grid-template-columns: 160px 1fr;
-            background-color: var(--gray-100);
-            border: 1px solid var(--gray-200);
+            border: 1px solid var(--gray-300);
+            padding: 1.5rem 1rem;
+            text-align: center;
+            cursor: pointer;
             transition: var(--transition);
         }
 
-        .event-card:hover {
-            border-color: var(--yellow);
-            transform: translateX(5px);
-        }
-
-        .event-date {
+        .planner-slot.allocated {
             background-color: var(--yellow);
             color: var(--black);
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            padding: 1.5rem;
+            border-color: var(--yellow);
             font-weight: 700;
-            text-align: center;
         }
 
-        .event-date .day { font-size: 2rem; line-height: 1; }
-        .event-date .month { font-size: 0.9rem; text-transform: uppercase; }
+        .planner-title { font-size: 0.85rem; text-transform: uppercase; margin-bottom: 0.5rem; }
+        .planner-hours { font-size: 1.2rem; font-weight: 700; }
 
-        .event-info { padding: 1.8rem 2.5rem; }
-        .event-tag { font-size: 0.75rem; text-transform: uppercase; color: var(--yellow); font-weight: 700; margin-bottom: 0.3rem; }
-        .event-title { font-size: 1.4rem; text-transform: uppercase; margin-bottom: 0.5rem; }
-        .event-desc { color: var(--gray-400); }
+        /* --- STUDENT'S GUIDE --- */
+        .guide-container { background-color: var(--gray-100); border: 1px solid var(--gray-200); padding: 3rem; }
+        .guide-content-block { display: none; }
+        .guide-content-block.active { display: block; animation: fadeIn 0.4s ease forwards; }
+        .guide-content-block h3 { font-size: 1.8rem; text-transform: uppercase; color: var(--yellow); margin-bottom: 1.5rem; border-bottom: 1px solid var(--gray-200); padding-bottom: 0.5rem; }
+        .guide-tips-list { list-style: none; }
+        .guide-tips-list li { margin-bottom: 1.5rem; padding-left: 2rem; position: relative; }
+        .guide-tips-list li::before { content: '//'; position: absolute; left: 0; color: var(--yellow); font-weight: 700; }
+        .guide-tips-list strong { display: block; font-size: 1.1rem; color: var(--white); text-transform: uppercase; margin-bottom: 0.2rem; }
+        .guide-tips-list p { color: var(--gray-400); font-size: 0.95rem; }
 
-        /* --- PATHWAYS & CAREERS --- */
-        .pathways-layout {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 3rem;
-        }
+        /* --- REQUIREMENT OUTCOMES --- */
+        .requirement-box { background-color: var(--gray-100); border: 1px solid var(--gray-200); padding: 3rem; }
+        .req-split { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+        @media (max-width: 768px) { .req-split { grid-template-columns: 1fr; gap: 2rem; } }
+        .req-title { font-size: 1.4rem; text-transform: uppercase; border-bottom: 2px solid var(--yellow); padding-bottom: 0.5rem; margin-bottom: 1rem; font-weight: 700; }
+        .req-list { list-style: none; }
+        .req-list li { margin-bottom: 0.5rem; color: var(--gray-400); }
+        .req-list strong { color: var(--white); }
+        
+        .important-note { border-left: 4px solid var(--yellow); background-color: var(--gray-200); padding: 1.5rem; margin-top: 2rem; }
+        .important-note h4 { color: var(--yellow); text-transform: uppercase; margin-bottom: 0.5rem; }
+        .important-note p { font-size: 0.95rem; color: var(--gray-400); }
 
-        @media (max-width: 968px) {
-            .pathways-layout { grid-template-columns: 1fr; }
-        }
+        /* --- SYLLABUS GRID --- */
+        .syllabus-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+        .syllabus-card { background-color: var(--gray-100); border: 1px solid var(--gray-200); padding: 2rem; border-top: 3px solid var(--yellow); }
+        .syllabus-card h3 { text-transform: uppercase; font-size: 1.3rem; margin-bottom: 1rem; }
+        .syllabus-list { list-style: none; }
+        .syllabus-list li { position: relative; padding-left: 1.5rem; margin-bottom: 0.8rem; color: var(--gray-400); font-size: 0.95rem; }
+        .syllabus-list li::before { content: '➔'; position: absolute; left: 0; color: var(--yellow); }
 
-        .pathway-col h3 {
-            font-size: 1.6rem;
-            text-transform: uppercase;
-            margin-bottom: 1.5rem;
-            letter-spacing: -0.5px;
-        }
+        /* --- FAQ ACCORDION --- */
+        .faq-item { background-color: var(--gray-100); border: 1px solid var(--gray-200); margin-bottom: 1rem; }
+        .faq-question { padding: 1.5rem; font-size: 1.1rem; font-weight: 700; text-transform: uppercase; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+        .faq-answer { padding: 0 1.5rem 1.5rem; color: var(--gray-400); display: none; }
+        .faq-item.active .faq-answer { display: block; }
+        .faq-item.active .faq-question { color: var(--yellow); }
 
-        .wsd-grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 0.5rem;
-            margin-bottom: 1.5rem;
-        }
+        /* --- FOOTER & BACK TO TOP --- */
+        .back-to-top { position: fixed; bottom: 30px; right: 30px; background-color: var(--yellow); color: var(--black); border: none; width: 50px; height: 50px; font-weight: 700; font-size: 1.2rem; cursor: pointer; display: none; z-index: 1000; transition: var(--transition); box-shadow: var(--glow); }
+        .back-to-top:hover { background-color: var(--white); }
 
-        .wsd-item {
-            background-color: var(--gray-100);
-            border: 1px solid var(--gray-200);
-            padding: 0.8rem 1.2rem;
-            font-size: 0.9rem;
-            border-left: 3px solid var(--yellow);
-        }
-
-        .career-card {
-            background-color: var(--gray-100);
-            border: 1px solid var(--gray-200);
-            padding: 2rem;
-        }
-
-        .career-card p {
-            color: var(--gray-400);
-            margin-bottom: 1.5rem;
-        }
-
-        .tags-container {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-        }
-
-        .job-tag {
-            background-color: var(--gray-200);
-            border: 1px solid var(--gray-400);
-            color: var(--white);
-            padding: 6px 12px;
-            font-size: 0.85rem;
-            font-weight: 700;
-            text-transform: uppercase;
-        }
-
-        /* --- SCHOOL RULES --- */
-        .rules-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 1.5rem;
-        }
-
-        .rule-card {
-            background-color: var(--gray-100);
-            border: 1px solid var(--gray-200);
-            padding: 2rem;
-            transition: var(--transition);
-        }
-
-        .rule-card:hover { background-color: var(--gray-200); }
-        .rule-num { color: var(--yellow); font-size: 1.2rem; font-weight: 700; margin-bottom: 0.8rem; }
-        .rule-card h3 { font-size: 1.3rem; text-transform: uppercase; margin-bottom: 0.8rem; }
-        .rule-card p { color: var(--gray-400); font-size: 0.95rem; }
-
-        /* --- FOOTER --- */
-        footer {
-            padding: 3rem 10%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            color: var(--gray-400);
-            font-size: 0.85rem;
-        }
-
+        footer { padding: 3rem 10%; display: flex; justify-content: space-between; align-items: center; color: var(--gray-400); font-size: 0.85rem; border-top: 1px solid var(--gray-200); }
         footer span { color: var(--yellow); }
 
         @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
+            from { opacity: 0; transform: translateY(12px); }
             to { opacity: 1; transform: translateY(0); }
         }
     </style>
 </head>
 <body>
 
-    <!-- NAVIGATION -->
+    <!-- NAVIGATION HUB -->
     <nav>
-        <div class="logo">ITE <span>//</span> SPORT MGMT</div>
-        <ul class="nav-links">
-            <li><a href="#about">Overview</a></li>
-            <li><a href="#modules">Modules</a></li>
-            <li><a href="#learning">What You'll Learn</a></li>
-            <li><a href="#entry">Entry Criteria</a></li>
-            <li><a href="#events">Events</a></li>
-            <li><a href="#pathways">Pathways & Careers</a></li>
-            <li><a href="#rules">Rules</a></li>
+        <div class="logo">ITE <span>//</span> SPORT MANAGEMENT PRO</div>
+        <button class="mobile-toggle" onclick="toggleMenu()">☰</button>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#about" onclick="closeMenu()">Overview</a></li>
+            <li><a href="#modules" onclick="closeMenu()">Modules</a></li>
+            <li><a href="#guide" onclick="closeMenu()">Student Center</a></li>
+            <li><a href="#entry" onclick="closeMenu()">Entry Requirements</a></li>
+            <li><a href="#calculator" onclick="closeMenu()">GPA Pathway Tech</a></li>
+            <li><a href="#faq" onclick="closeMenu()">FAQ</a></li>
         </ul>
     </nav>
 
-    <!-- HERO SECTION -->
+    <!-- HERO PROFILE HUD -->
     <section class="hero" id="about">
-        <div class="hero-tag">Higher Nitec Framework</div>
-        <h1>Turn Passion<br><span>Into A Career</span></h1>
+        <div class="hero-tag">Higher Nitec Framework // Structural Domain</div>
+        <h1>Master Sports<br><span>Execution & Coaching</span></h1>
         
-        <p style="max-width: 650px; font-size: 1.2rem; color: var(--gray-400); margin-bottom: 2rem;">
-            Turn your passion for sports into a career with this Sport Management course. Learn to plan events, design fitness programmes and deliver great service. Gain coaching and sports science skills for roles like event coordinator, instructor or coach.
+        <p style="max-width: 700px; font-size: 1.25rem; color: var(--gray-400); margin-bottom: 2.5rem;">
+            Acquire precision competency in sports program development, comprehensive exercise science paradigms, structural safety measures, and strategic commercial facility administration. Designed for future industry leaders in Singapore's athletic sectors.
         </p>
+
+        <div class="hero-actions">
+            <button class="btn-primary" onclick="shareCourse()">Copy Strategic Hub Link</button>
+        </div>
 
         <div class="hero-meta">
             <div class="meta-item">
-                <div class="meta-label">Course Duration</div>
-                <div class="meta-value">24 Months</div>
+                <div class="meta-label">Structural Tenure</div>
+                <div class="meta-value">24 Months Full-Time</div>
             </div>
             <div class="meta-item">
-                <div class="meta-label">Location</div>
+                <div class="meta-label">Deployment Facility</div>
                 <div class="meta-value">ITE College East</div>
             </div>
             <div class="meta-item">
-                <div class="meta-label">Sector Placement</div>
-                <div class="meta-value">Public & Commercial Domains</div>
+                <div class="meta-label">Primary Target Tracks</div>
+                <div class="meta-value">Polytechnic / Work-Study Diplomas</div>
             </div>
         </div>
     </section>
 
-    <!-- MODULES OFFERED SECTION -->
+    <!-- MODULE CONTENT INTERACTIVE GRID -->
     <section id="modules">
-        <h2 class="section-title">Modules Offered</h2>
+        <div class="section-header">
+            <div>
+                <h2 class="section-title">Academic Modules</h2>
+                <div class="search-metrics" id="searchMetrics">Displaying 14 primary framework units</div>
+            </div>
+            <div class="search-wrapper">
+                <input type="text" id="moduleSearch" class="search-input" placeholder="Instant locate modules (e.g., Science, Coaching)..." onkeyup="searchModules()">
+            </div>
+        </div>
 
         <div class="category-tab-buttons">
-            <button class="cat-btn active" onclick="switchCategory(event, 'specialisation')">Specialisation Modules</button>
-            <button class="cat-btn" onclick="switchCategory(event, 'cluster')">Cluster Core Modules</button>
+            <button class="cat-btn active" onclick="switchCategory(event, 'specialisation')">Specialisation Track</button>
+            <button class="cat-btn" onclick="switchCategory(event, 'cluster')">Core Business Cluster</button>
         </div>
 
         <!-- SPECIALISATION MODULES -->
         <div id="specialisation" class="modules-grid module-group active">
-            
             <div class="module-card">
                 <h3>Community & Recreation Programme Development</h3>
-                <p>On completion of the module, students will be able to design, develop and offer a range of activities and programmes in areas such as community recreation, health, wellness and education to suit a variety of participant types and needs.</p>
+                <p>Architect and deploy localized public health, recreation, and wellness initiatives matching varied target demographics.</p>
+                <div class="module-tag">Program Architecture</div>
             </div>
-
             <div class="module-card">
                 <h3>Group Fitness Exercise</h3>
-                <p>On completion of the module, students should be able to design, choreograph and teach a group exercise class.</p>
+                <p>Choreograph, structurally plan, and seamlessly lead rigorous multi-participant functional workout classes.</p>
+                <div class="module-tag">Practical Delivery</div>
             </div>
-
             <div class="module-card">
                 <h3>Sports & Exercise Science</h3>
-                <p>On completion of the module, students should be able to apply the knowledge of exercise physiology, biomechanics and psychology through a scientific approach to sports, exercise and physical activity.</p>
+                <p>Apply foundational parameters of biomechanics, kinetic exercise physiology, and sports psychology to improve target performance metrics.</p>
+                <div class="module-tag">Exercise Science</div>
             </div>
-
             <div class="module-card">
                 <h3>Basic Anatomy & Physiology</h3>
-                <p>On completion of the module, students will be able to apply fundamental knowledge of the organisation, structures, functions and interrelation of the human body systems, including the skeletal, muscular, respiratory and circulatory systems, in maintaining homeostasis.</p>
+                <p>Analyze structural musculoskeletal profiles, respiratory functions, and circulatory response networks during strenuous activity.</p>
+                <div class="module-tag">Biological Architecture</div>
             </div>
-
             <div class="module-card">
                 <h3>Fitness & Leisure Club Operations</h3>
-                <p>On completion of the module, students should be able to handle routine activities and facilities operations and deliver membership and customer service experience in fitness and leisure clubs.</p>
+                <p>Manage facility operations, routine equipment layout safety, and commercial retention strategies.</p>
+                <div class="module-tag">Commercial Administration</div>
             </div>
-
             <div class="module-card">
                 <h3>Sports Event Management</h3>
-                <p>On completion of the module, students will be able to identify stakeholders' event objectives, conceptualise and plan and execute a sports event. Students will acquire necessary skills to manage sports event operations, prepare budgets and timelines. In addition, students will be able to conduct risk management and implement safe event measures based on the SGSafe Event Standard and perform necessary sports event evaluation.</p>
+                <p>Conceptualize, finance, budget, and execute sports competitions under Singapore Safe Event standard directives.</p>
+                <div class="module-tag">Operational Management</div>
             </div>
-
             <div class="module-card">
                 <h3>Health & Fitness Appraisal</h3>
-                <p>On completion of the module, students should be able to perform basic pre-participation health screening and fitness assessments.</p>
+                <p>Administer meticulous pre-participation health tracking screenings and foundational standard physical tests.</p>
+                <div class="module-tag">Diagnostic Analytics</div>
             </div>
-
             <div class="module-card">
                 <h3>Sports Nutrition</h3>
-                <p>On completion of the module, students will be able to apply knowledge of the effects of nutritional intake on sports and exercise performance. In addition, students will be able to design and develop a personal nutrition and hydration plan based on nutritional and dietary needs or recommendations for athlete.</p>
+                <p>Evaluate metabolic fuel utilization, hydration strategies, and build highly optimized diet planning templates for active athletes.</p>
+                <div class="module-tag">Performance Dietetics</div>
             </div>
-
             <div class="module-card">
                 <h3>Fitness Testing & Programme Design</h3>
-                <p>On completion of the module, students should have an understanding of the core fitness instructor qualities, be able to assist in a health and fitness screening, design a fitness programme for participants, plan appropriate training programmes for specific needs, help participants increase their fitness levels and responses to exercise in order to give the participant a unique program to achieve their goals.</p>
+                <p>Determine individual athlete thresholds and construct tailored periodic strength and conditioning plans.</p>
+                <div class="module-tag">Conditioning Design</div>
             </div>
-
             <div class="module-card">
                 <h3>Sports Safety</h3>
-                <p>On completion of the module, students will have an overview of injury prevention in sports. Students will attain proficiency in administering first aid, CPR and the use of AED. In addition, students will learn the Workplace Safety and Health (WSH) requirements and prevailing safe management measures to ensure the safety, health and wellness of participants/customers in sports, fitness or exercise settings.</p>
+                <p>Administer rapid first aid intervention, CPR protocols, AED hardware setups, and enforce Workplace Safety and Health regulations.</p>
+                <div class="module-tag">Risk Remediation</div>
             </div>
-
             <div class="module-card">
                 <h3>Sports Coaching</h3>
-                <p>On completion of the module, students should be able to perform routine coaching sessions by planning, conducting and reviewing practices.</p>
+                <p>Plan, guide, and critique professional technical skill development drills for youth athletes.</p>
+                <div class="module-tag">Instructional Development</div>
             </div>
-
             <div class="module-card">
                 <h3>Internship Programme</h3>
-                <p>On completion of the module, students should be able to apply the skills and knowledge acquired to take on a range of job scopes at the company.</p>
+                <p>Apply theoretical execution principles directly within commercial sport infrastructure domains over extended professional attachments.</p>
+                <div class="module-tag">Industry Placement</div>
             </div>
-
         </div>
 
         <!-- CLUSTER CORE MODULES -->
         <div id="cluster" class="modules-grid module-group">
-            
             <div class="module-card">
                 <h3>Fundamentals of Business Operations</h3>
-                <p>On completion of the module, students should be able to support essential business operations by differentiating the various functions in an enterprise, compute employee payroll, prepare documents to support international trade, handle monetary transactions, compute accounting equation and record business transactions in source documents.</p>
+                <p>Handle monetary processing, record transaction tracking ledgers, check corporate payroll files, and handle shipping compliance data.</p>
+                <div class="module-tag">Corporate Core</div>
             </div>
-
             <div class="module-card">
                 <h3>Sales Techniques & Engagement</h3>
-                <p>On completion of the module, students should be able to apply sales techniques to sell to client needs and develop strong sales relationships.</p>
+                <p>Deploy strategic conversion tactics, client target profiling, and scale relationship management loops.</p>
+                <div class="module-tag">Revenue Operations</div>
             </div>
-
         </div>
     </section>
 
-    <!-- WHAT YOU'LL LEARN SECTION -->
-    <section id="learning">
-        <h2 class="section-title">What You'll Learn</h2>
-        <div class="syllabus-grid">
-            
-            <div class="syllabus-card">
-                <h3>Core Operations</h3>
-                <ul class="syllabus-list">
-                    <li>Organise sports events</li>
-                    <li>Carry out community recreation and activity programmes</li>
-                    <li>Carry out routine finance and general administration matters for management of sports activities</li>
-                </ul>
-            </div>
-
-            <div class="syllabus-card">
-                <h3>Fitness & Coaching</h3>
-                <ul class="syllabus-list">
-                    <li>Perform fitness testing and program design</li>
-                    <li>Assist the coach</li>
-                    <li>Conduct group exercise class</li>
-                </ul>
-            </div>
-
-            <div class="syllabus-card">
-                <h3>Safety & Relations</h3>
-                <ul class="syllabus-list">
-                    <li>Implement sport safety prevention and management</li>
-                    <li>Provide quality customer service to participants and clients of gyms, country clubs and other fitness and sports clubs and associations</li>
-                </ul>
-            </div>
-
+    <!-- STUDENT STRATEGY & INSIGHTS CENTER -->
+    <section id="guide">
+        <h2 class="section-title">Strategic Student Guide</h2>
+        
+        <div class="category-tab-buttons">
+            <button class="cat-btn guide-btn active" onclick="switchGuide(event, 'studies-guide')">Academic Strategy</button>
+            <button class="cat-btn guide-btn" onclick="switchGuide(event, 'friends-guide')">Network Scaling</button>
+            <button class="cat-btn guide-btn" onclick="switchGuide(event, 'excel-guide')">ITE Excellence Matrix</button>
         </div>
 
-        <div class="pdf-links">
-            <a href="#" class="pdf-btn">Certification Requirements, Course Structure and Module Objectives [PDF, 145 KB]</a>
-            <a href="#" class="pdf-btn">General Electives and Life Skills Modules [PDF, 127 KB]</a>
+        <div class="guide-container">
+            <div id="studies-guide" class="guide-content-block active">
+                <h3>Maximizing Academic Returns</h3>
+                <ul class="guide-tips-list">
+                    <li><strong>Continuous Concept Revision Loops:</strong> Avoid intense study right before tests. Review sports science metrics and anatomical markers weekly.</li>
+                    <li><strong>Active Engagement in Lab Work:</strong> Take the lead during fitness testing simulations and appraisal run-throughs to build confident tactical instincts.</li>
+                    <li><strong>Systematic Rubric Tracking:</strong> Deconstruct assignment requirements immediately on release to align presentation files with grading parameters.</li>
+                </ul>
+            </div>
+
+            <div id="friends-guide" class="guide-content-block">
+                <h3>Building Social Networks</h3>
+                <ul class="guide-tips-list">
+                    <li><strong>Project Alliance Leadership:</strong> Step up during group event modules. Professional accountability is the fastest way to earn peer respect.</li>
+                    <li><strong>Competitive Sports Infrastructure:</strong> Join campus sports CCAs or fitness clubs to network with peers who share similar professional goals.</li>
+                    <li><strong>Collaborative Extra-Curriculars:</strong> Initiate shared training check-ins or group study sessions outside regular hours.</li>
+                </ul>
+            </div>
+
+            <div id="excel-guide" class="guide-content-block">
+                <h3>Securing High-Tier Outcomes</h3>
+                <ul class="guide-tips-list">
+                    <li><strong>Protecting Your Cumulative GPA:</strong> Maintain strong performance early on. High GPAs clear immediate path progression to elite Technical Diplomas and competitive Polytechnic seats.</li>
+                    <li><strong>Industry Networking:</strong> Treat academic staff and guest trainers as professional contacts. Proactive, high-value inquiries lead directly to recommendations.</li>
+                    <li><strong>Aggressive Internship Initiative:</strong> Treat your corporate placement like an extended interview to secure return job offers before graduation.</li>
+                </ul>
+            </div>
+        </div>
+
+        <h3 style="margin-top: 3rem; text-transform: uppercase; font-size: 1.1rem; color: var(--yellow);">Interactive Weekly Time-Allocation Tracker</h3>
+        <p style="color: var(--gray-400); font-size: 0.9rem; margin-bottom: 1rem;">Click time slots below to budget your typical academic week:</p>
+        <div class="planner-matrix">
+            <div class="planner-slot allocated" onclick="toggleSlot(this)"><div class="planner-title">Lectures</div><div class="planner-hours">16h</div></div>
+            <div class="planner-slot allocated" onclick="toggleSlot(this)"><div class="planner-title">Practical Labs</div><div class="planner-hours">12h</div></div>
+            <div class="planner-slot" onclick="toggleSlot(this)"><div class="planner-title">Revision</div><div class="planner-hours">8h</div></div>
+            <div class="planner-slot allocated" onclick="toggleSlot(this)"><div class="planner-title">Physical Prep</div><div class="planner-hours">6h</div></div>
+            <div class="planner-slot" onclick="toggleSlot(this)"><div class="planner-title">Networking</div><div class="planner-hours">5h</div></div>
         </div>
     </section>
 
-    <!-- ENTRY REQUIREMENTS SECTION -->
+    <!-- ENTRY MATRIX -->
     <section id="entry">
-        <h2 class="section-title">Entry Requirements</h2>
+        <h2 class="section-title">Entry Criteria Parameters</h2>
         <div class="requirement-box">
             <div class="req-split">
                 <div>
-                    <h3 class="req-title">GCE 'O' Level Route</h3>
+                    <h3 class="req-title">GCE 'O' Level Tracks</h3>
                     <ul class="req-list">
-                        <li>Grade <strong>1-7</strong> in English Language</li>
-                        <li>Grade <strong>1-8</strong> in Mathematics (Elementary/Additional) or Principles of Accounts*</li>
-                        <li>Grade <strong>1-7</strong> in one other subject</li>
+                        <li>English Language Baseline: Grade <strong>1-7</strong></li>
+                        <li>Mathematics / POA Baseline: Grade <strong>1-8</strong></li>
+                        <li>One Other Designated Unit: Grade <strong>1-7</strong></li>
                     </ul>
-                    <p style="font-size: 0.8rem; color: var(--gray-400); margin-top: 1rem;">
-                        *To be eligible for selection, you must have sat for Mathematics (Elementary/Additional).
-                    </p>
                 </div>
                 <div>
-                    <h3 class="req-title">Nitec Route</h3>
-                    <p style="color: var(--gray-400);">
-                        Minimum GPA prerequisites apply for relevant Nitec graduates progressing structural tracks. 
-                    </p>
-                    <a href="#" class="pdf-btn" style="margin-top: 1rem;">View Nitec GPA Details</a>
+                    <h3 class="req-title">Nitec Structural Progression</h3>
+                    <p style="color: var(--gray-400);">Requires institutional tracking and matching discipline alignment. Check official admission thresholds for clear cut-offs.</p>
                 </div>
             </div>
-
             <div class="important-note">
-                <h4>Mandatory Requirements</h4>
-                <p style="margin-bottom: 0.8rem;">
-                    <strong>Medical Fitness:</strong> Applicants for this course will have to pass a prescribed medical examination.
-                </p>
-                <p>
-                    <strong>Laptop Procurement:</strong> Students will be required to purchase a laptop for the course. This is in addition to the course fees. Financial assistance is available to eligible students under the ITE Opportunity Fund subject to terms and conditions.
-                </p>
+                <h4>Mandatory Entry Conditions</h4>
+                <p><strong>Medical Verification:</strong> Candidates must pass a clinical exam certifying their capacity for high-volume physical exertion.</p>
+                <p style="margin-top: 0.5rem;"><strong>Workstation Policy:</strong> Students must procure a suitable laptop matching the course requirements. Financial assistance applications can be submitted through the ITE Opportunity Fund. </p>
             </div>
         </div>
     </section>
 
-    <!-- CALENDAR OF EVENTS SECTION -->
-    <section id="events">
-        <h2 class="section-title">Calendar of Events</h2>
-        <div class="events-timeline">
-            <div class="event-card">
-                <div class="event-date"><span class="day">15</span><span class="month">JAN</span></div>
-                <div class="event-info">
-                    <div class="event-tag">Academic Milestone</div>
-                    <h3 class="event-title">Term 1 Orientation & Sports Carnival</h3>
-                    <p class="event-desc">Welcome session for new sport management students featuring facility tours and program onboarding.</p>
+    <!-- INTERACTIVE PATHWAY CALCULATOR METRIC -->
+    <section id="calculator">
+        <h2 class="section-title">GPA Progression Tech HUD</h2>
+        <div class="hud-card">
+            <p style="color: var(--gray-400); margin-bottom: 2rem; max-width: 600px;">
+                Calculate your academic trajectory. Input your current cumulative GPA score to verify alignment with structural Polytechnic options or Work-Study paths.
+            </p>
+            <div class="calc-grid">
+                <div class="calc-input-group">
+                    <label for="targetTrack">Desired Progression Track</label>
+                    <select id="targetTrack" class="calc-select" onchange="evaluateGPA()">
+                        <option value="poly">Polytechnic Diploma Route (AY2027 Framework)</option>
+                        <option value="wsd">ITE Work-Study Diploma (WSDip)</option>
+                    </select>
+                    
+                    <label for="gpaValue" style="margin-top: 1rem;">Current / Projected Net GPA</label>
+                    <input type="number" id="gpaValue" class="calc-input" step="0.01" min="0.00" max="4.00" placeholder="e.g. 2.75" onkeyup="evaluateGPA()">
                 </div>
-            </div>
-            <div class="event-card">
-                <div class="event-date"><span class="day">22</span><span class="month">MAR</span></div>
-                <div class="event-info">
-                    <div class="event-tag">Practical Assessment</div>
-                    <h3 class="event-title">Annual Inter-College Sports Festival</h3>
-                    <p class="event-desc">Students plan, manage, and execute a live multi-sport event across campus facilities to meet learning benchmarks.</p>
+                <div class="calc-result-box" id="calcResult">
+                    <div class="result-status" style="color: var(--gray-400);">Awaiting Metrics</div>
+                    <p style="font-size: 0.9rem; color: var(--gray-400);">Enter your GPA details to review your qualification profile.</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- PATHWAYS & CAREER OPPORTUNITIES -->
-    <section id="pathways">
-        <h2 class="section-title">Progression & Careers</h2>
-        <div class="pathways-layout">
-            
-            <div class="pathway-col">
-                <h3>Work-Study Diploma Tracks</h3>
-                <div class="wsd-grid">
-                    <div class="wsd-item">WSDip in Community Engagement & Development</div>
-                    <div class="wsd-item">WSDip in Customer Experience Management (Aviation / Lifestyle Tracks)</div>
-                    <div class="wsd-item">WSDip in E-Commerce & Retail</div>
-                    <div class="wsd-item">WSDip in Event Management</div>
-                    <div class="wsd-item">WSDip in Fitness Management</div>
-                    <div class="wsd-item">WSDip in Lifestyle & Recreation Management</div>
-                    <div class="wsd-item">WSDip in Patient Management & Services</div>
-                    <div class="wsd-item">WSDip in Security Operations</div>
-                </div>
-                
-                <h3 style="margin-top: 2rem;">Higher Academic Targets</h3>
-                <p style="color: var(--gray-400); font-size: 0.95rem; margin-bottom: 1rem;">
-                    <strong>Technical Diploma:</strong> Graduates with a GPA of 2.0 and above may apply for progression to an ITE Technical Diploma course.
-                </p>
-                <p style="color: var(--gray-400); font-size: 0.95rem;">
-                    <strong>Polytechnic Route (From AY2027 Intake):</strong> Graduates with a net GPA of 2.5 and above may apply directly for first-year admission into related Polytechnic Diploma courses.
-                </p>
-            </div>
-
-            <div class="pathway-col">
-                <h3>Employment Landscape</h3>
-                <div class="career-card">
-                    <p>
-                        Higher Nitec in Sport Management graduates can work in gyms, clubs, fitness centres, sports clubs, and national sports organisations. Employment spans both public and commercial domains. Career advancement prospects improve steadily as graduates acquire field experience and upgrade skills.
-                    </p>
-                    <h4 style="text-transform: uppercase; font-size: 0.85rem; margin-bottom: 0.8rem;">Common Job Titles:</h4>
-                    <div class="tags-container">
-                        <span class="job-tag">Sports & Fitness Executive</span>
-                        <span class="job-tag">Recreational Assistant</span>
-                        <span class="job-tag">Fitness Assistant</span>
-                        <span class="job-tag">Sports Event Coordinator</span>
-                        <span class="job-tag">Instructor / Coach</span>
-                    </div>
-                </div>
-            </div>
-
+    <!-- ADMISSIONS FAQ ACCORDION -->
+    <section id="faq">
+        <h2 class="section-title">Frequently Asked Questions</h2>
+        <div class="faq-item" onclick="toggleFaq(this)">
+            <div class="faq-question">What does the medical screening check for? <span>+</span></div>
+            <div class="faq-answer">The examination ensures you have no underlying conditions that would restrict you from actively teaching and participating in rigorous sports practicals, coaching, or intense fitness instruction modules.</div>
+        </div>
+        <div class="faq-item" onclick="toggleFaq(this)">
+            <div class="faq-question">How does the direct Polytechnic progression framework function? <span>+</span></div>
+            <div class="faq-answer">Starting from the AY2027 intake, graduates achieving a net cumulative GPA of 2.5 or higher gain direct qualifications to apply for Year 1 entry into designated matching Polytechnic Diploma pathways.</div>
+        </div>
+        <div class="faq-item" onclick="toggleFaq(this)">
+            <div class="faq-question">What specific Work-Study Diploma options are open to graduates? <span>+</span></div>
+            <div class="faq-answer">Graduates can transition smoothly into targeted career tracks, including the WSDip in Fitness Management, Lifestyle & Recreation Management, or Event Management.</div>
         </div>
     </section>
 
-    <!-- SCHOOL RULES SECTION -->
-    <section id="rules">
-        <h2 class="section-title">School Rules & Conduct</h2>
-        <div class="rules-grid">
-            <div class="rule-card">
-                <div class="rule-num">RULE 01</div>
-                <h3>Dress Code & Attire</h3>
-                <p>Official ITE sports polo shirt, black athletic shorts/pants, and appropriate covered sports shoes are mandatory during practicals and operational modules.</p>
-            </div>
-            <div class="rule-card">
-                <div class="rule-num">RULE 02</div>
-                <h3>Punctuality & Attendance</h3>
-                <p>A minimum of 85% attendance is required to pass each module. Late arrivals past 15 minutes without valid reason will be flagged.</p>
-            </div>
-            <div class="rule-card">
-                <div class="rule-num">RULE 03</div>
-                <h3>Equipment Management</h3>
-                <p>All training, sports, and media equipment signed out must be checked, sanitized, and returned promptly to the storage facility.</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- FOOTER -->
+    <!-- FOOTER HUB -->
     <footer>
-        <div>© Higher Nitec in Sport Management Program Info.</div>
+        <div>© Higher Nitec in Sport Management Core System.</div>
         <div><span>Institute of Technical Education</span>, Singapore</div>
     </footer>
 
-    <!-- INTERACTIVE CATEGORY TAB SWITCHER -->
+    <!-- SCROLL CONTROL -->
+    <button id="backToTop" class="back-to-top" onclick="scrollToTop()">↑</button>
+
+    <!-- SYSTEM ARCHITECTURE SCRIPTS -->
     <script>
+        // Menu Control
+        function toggleMenu() { document.getElementById('navLinks').classList.toggle('show'); }
+        function closeMenu() { document.getElementById('navLinks').classList.remove('show'); }
+
+        // Share Protocol
+        function shareCourse() {
+            navigator.clipboard.writeText(window.location.href);
+            alert("Strategic link successfully written to clipboard cache.");
+        }
+
+        // Module Filter Engine
+        function searchModules() {
+            const query = document.getElementById('moduleSearch').value.toLowerCase();
+            const cards = document.querySelectorAll('.module-card');
+            let matchedCount = 0;
+            
+            cards.forEach(card => {
+                const text = card.innerText.toLowerCase();
+                const isMatch = text.includes(query);
+                card.style.display = isMatch ? "flex" : "none";
+                if(isMatch) matchedCount++;
+            });
+
+            document.getElementById('searchMetrics').innerText = `Located ${matchedCount} matching framework units`;
+        }
+
+        // Tab Management
         function switchCategory(evt, categoryId) {
             const groups = document.getElementsByClassName("module-group");
-            for (let i = 0; i < groups.length; i++) {
-                groups[i].classList.remove("active");
-            }
-
-            const buttons = document.getElementsByClassName("cat-btn");
-            for (let i = 0; i < buttons.length; i++) {
-                buttons[i].classList.remove("active");
-            }
-
+            for (let i = 0; i < groups.length; i++) groups[i].classList.remove("active");
+            const buttons = document.querySelectorAll("#modules .cat-btn");
+            for (let i = 0; i < buttons.length; i++) buttons[i].classList.remove("active");
             document.getElementById(categoryId).classList.add("active");
             evt.currentTarget.classList.add("active");
+            searchModules();
         }
+
+        function switchGuide(evt, guideId) {
+            const blocks = document.getElementsByClassName("guide-content-block");
+            for (let i = 0; i < blocks.length; i++) blocks[i].classList.remove("active");
+            const buttons = document.querySelectorAll("#guide .guide-btn");
+            for (let i = 0; i < buttons.length; i++) buttons[i].classList.remove("active");
+            document.getElementById(guideId).classList.add("active");
+            evt.currentTarget.classList.add("active");
+        }
+
+        // Interactive Week Allocator
+        function toggleSlot(element) {
+            element.classList.toggle('allocated');
+        }
+
+        // FAQ Collapse Engine
+        function toggleFaq(element) { element.classList.toggle('active'); }
+
+        // Core GPA Trajectory Engine
+        function evaluateGPA() {
+            const track = document.getElementById('targetTrack').value;
+            const gpa = parseFloat(document.getElementById('gpaValue').value);
+            const display = document.getElementById('calcResult');
+
+            if (isNaN(gpa) || gpa < 0 || gpa > 4) {
+                display.innerHTML = `<div class="result-status" style="color: var(--gray-400)">Invalid Score</div><p style="color: var(--gray-400)">Please enter a GPA scale between 0.00 and 4.00</p>`;
+                return;
+            }
+
+            if (track === 'poly') {
+                if (gpa >= 2.5) {
+                    display.innerHTML = `<div class="result-status" style="color: var(--yellow)">Track Qualified</div><p style="color: var(--white)">GPA satisfies the AY2027 net 2.5 benchmark for direct entry consideration into matching Polytechnic Diplomas!</p>`;
+                } else {
+                    display.innerHTML = `<div class="result-status" style="color: #ff3333">Below Baseline</div><p style="color: var(--gray-400)">Polytechnic consideration requires a minimum net GPA of 2.5. Keep pushing your scores up!</p>`;
+                }
+            } else {
+                if (gpa >= 2.0) {
+                    display.innerHTML = `<div class="result-status" style="color: var(--yellow)">Clear Clearance</div><p style="color: var(--white)">Meets the baseline requirements for competitive ITE Work-Study Diploma selections.</p>`;
+                } else {
+                    display.innerHTML = `<div class="result-status" style="color: #ff3333">Warning Threshold</div><p style="color: var(--gray-400)">Aim to raise your GPA above 2.0 to expand your qualification choices post-graduation.</p>`;
+                }
+            }
+        }
+
+        // Smooth View Tracking
+        window.onscroll = function() {
+            const btn = document.getElementById("backToTop");
+            if (document.body.scrollTop > 400 || document.documentElement.scrollTop > 400) {
+                btn.style.display = "block";
+            } else {
+                btn.style.display = "none";
+            }
+        };
+        function scrollToTop() { window.scrollTo({ top: 0, behavior: 'smooth' }); }
     </script>
 </body>
 </html>
