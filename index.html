@@ -428,14 +428,6 @@
         .important-note h4 { color: var(--yellow); text-transform: uppercase; margin-bottom: 0.5rem; }
         .important-note p { font-size: 0.95rem; color: var(--gray-400); }
 
-        /* --- SYLLABUS GRID --- */
-        .syllabus-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
-        .syllabus-card { background-color: var(--gray-100); border: 1px solid var(--gray-200); padding: 2rem; border-top: 3px solid var(--yellow); }
-        .syllabus-card h3 { text-transform: uppercase; font-size: 1.3rem; margin-bottom: 1rem; }
-        .syllabus-list { list-style: none; }
-        .syllabus-list li { position: relative; padding-left: 1.5rem; margin-bottom: 0.8rem; color: var(--gray-400); font-size: 0.95rem; }
-        .syllabus-list li::before { content: '➔'; position: absolute; left: 0; color: var(--yellow); }
-
         /* --- FAQ ACCORDION --- */
         .faq-item { background-color: var(--gray-100); border: 1px solid var(--gray-200); margin-bottom: 1rem; }
         .faq-question { padding: 1.5rem; font-size: 1.1rem; font-weight: 700; text-transform: uppercase; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
@@ -465,6 +457,7 @@
         <ul class="nav-links" id="navLinks">
             <li><a href="#about" onclick="closeMenu()">Overview</a></li>
             <li><a href="#modules" onclick="closeMenu()">Modules</a></li>
+            <li><a href="#sm-club" onclick="closeMenu()">SM Club CCA</a></li>
             <li><a href="#guide" onclick="closeMenu()">Student Center</a></li>
             <li><a href="#entry" onclick="closeMenu()">Entry Requirements</a></li>
             <li><a href="#calculator" onclick="closeMenu()">GPA Pathway Tech</a></li>
@@ -506,10 +499,10 @@
         <div class="section-header">
             <div>
                 <h2 class="section-title">Academic Modules</h2>
-                <div class="search-metrics" id="searchMetrics">Displaying 14 primary framework units</div>
+                <div class="search-metrics" id="searchMetrics">Displaying 15 primary framework units</div>
             </div>
             <div class="search-wrapper">
-                <input type="text" id="moduleSearch" class="search-input" placeholder="Instant locate modules (e.g., Science, Coaching)..." onkeyup="searchModules()">
+                <input type="text" id="moduleSearch" class="search-input" placeholder="Instant locate modules (e.g., Science, Coaching, CCA)..." onkeyup="searchModules()">
             </div>
         </div>
 
@@ -576,6 +569,11 @@
                 <div class="module-tag">Instructional Development</div>
             </div>
             <div class="module-card">
+                <h3>Sports Management (SM) Club CCA</h3>
+                <p>Lead and execute core student initiatives—including Youth Clash, Exam Welfare Pack distribution, and inter-class competitions—to foster community engagement.</p>
+                <div class="module-tag">Student Leadership & CCA</div>
+            </div>
+            <div class="module-card">
                 <h3>Internship Programme</h3>
                 <p>Apply theoretical execution principles directly within commercial sport infrastructure domains over extended professional attachments.</p>
                 <div class="module-tag">Industry Placement</div>
@@ -593,6 +591,35 @@
                 <h3>Sales Techniques & Engagement</h3>
                 <p>Deploy strategic conversion tactics, client target profiling, and scale relationship management loops.</p>
                 <div class="module-tag">Revenue Operations</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DEDICATED SM CLUB CCA SECTION -->
+    <section id="sm-club">
+        <h2 class="section-title">Sports Management (SM) Club CCA</h2>
+        <div class="hud-card">
+            <div style="border-left: 4px solid var(--yellow); padding-left: 1.5rem; margin-bottom: 2rem;">
+                <h3 style="font-size: 1.5rem; text-transform: uppercase; color: var(--yellow); margin-bottom: 0.5rem;">Mission Core</h3>
+                <p style="font-size: 1.1rem; color: var(--white); max-width: 800px;">
+                    Our mission is to increase the sense of belonging across the student body through strategic engagement, peer support, and inclusive athletic competitions.
+                </p>
+            </div>
+
+            <h3 style="text-transform: uppercase; font-size: 1.2rem; color: var(--white); margin-bottom: 1.5rem;">Key Club Activities & Directives</h3>
+            <div class="modules-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem;">
+                <div style="background-color: var(--gray-200); padding: 1.5rem; border: 1px solid var(--gray-300);">
+                    <h4 style="color: var(--yellow); text-transform: uppercase; margin-bottom: 0.5rem;">01 // Youth Clash</h4>
+                    <p style="color: var(--gray-400); font-size: 0.95rem;">High-energy flagship youth tournament bringing cohorts together for competitive sports and team-building events.</p>
+                </div>
+                <div style="background-color: var(--gray-200); padding: 1.5rem; border: 1px solid var(--gray-300);">
+                    <h4 style="color: var(--yellow); text-transform: uppercase; margin-bottom: 0.5rem;">02 // Exam Welfare Pack Distribution</h4>
+                    <p style="color: var(--gray-400); font-size: 0.95rem;">Care initiatives organized during major assessment periods to boost morale and foster student well-being.</p>
+                </div>
+                <div style="background-color: var(--gray-200); padding: 1.5rem; border: 1px solid var(--gray-300);">
+                    <h4 style="color: var(--yellow); text-transform: uppercase; margin-bottom: 0.5rem;">03 // Inter-Class Competition</h4>
+                    <p style="color: var(--gray-400); font-size: 0.95rem;">Structured intramural sports leagues designed to promote class pride, camaraderie, and active participation.</p>
+                </div>
             </div>
         </div>
     </section>
@@ -621,6 +648,7 @@
             <div id="friends-guide" class="guide-content-block">
                 <h3>Building Social Networks</h3>
                 <ul class="guide-tips-list">
+                    <li><strong>SM Club CCA Leadership:</strong> Join the SM Club to drive major campus initiatives like Youth Clash and Exam Welfare Pack distribution to build peer connections and strengthen cohort unity.</li>
                     <li><strong>Project Alliance Leadership:</strong> Step up during group event modules. Professional accountability is the fastest way to earn peer respect.</li>
                     <li><strong>Competitive Sports Infrastructure:</strong> Join campus sports CCAs or fitness clubs to network with peers who share similar professional goals.</li>
                     <li><strong>Collaborative Extra-Curriculars:</strong> Initiate shared training check-ins or group study sessions outside regular hours.</li>
@@ -639,6 +667,7 @@
             <div id="leadership-guide" class="guide-content-block">
                 <h3>Leadership & Discipline Execution</h3>
                 <ul class="guide-tips-list">
+                    <li><strong>SM Club Management:</strong> Organize inter-class competitions to sharpen real-world logistics planning and student leadership skills.</li>
                     <li><strong>Character & Grit Building:</strong> Treat tough practical physical sessions and sports coaching drills as opportunities to build mental toughness and perseverance.</li>
                     <li><strong>Setting the Benchmark:</strong> Lead your cohort by demonstrating punctuality, physical conditioning, and proactive event organization.</li>
                     <li><strong>Conflict & Peer Coaching:</strong> When team dynamics fall short during major sports events, take ownership, guide your peers constructively, and drive results.</li>
@@ -653,6 +682,7 @@
             <div class="planner-slot allocated" onclick="toggleSlot(this)"><div class="planner-title">Practical Labs</div><div class="planner-hours">12h</div></div>
             <div class="planner-slot" onclick="toggleSlot(this)"><div class="planner-title">Revision</div><div class="planner-hours">8h</div></div>
             <div class="planner-slot allocated" onclick="toggleSlot(this)"><div class="planner-title">Physical Prep</div><div class="planner-hours">6h</div></div>
+            <div class="planner-slot allocated" onclick="toggleSlot(this)"><div class="planner-title">SM Club CCA</div><div class="planner-hours">4h</div></div>
             <div class="planner-slot" onclick="toggleSlot(this)"><div class="planner-title">Networking</div><div class="planner-hours">5h</div></div>
         </div>
     </section>
@@ -724,6 +754,7 @@
             <div class="faq-question">What specific Work-Study Diploma options are open to graduates? <span>+</span></div>
             <div class="faq-answer">Graduates can transition smoothly into targeted career tracks, including the WSDip in Fitness Management, Lifestyle & Recreation Management, or Event Management.</div>
         </div>
+    </div>
     </section>
 
     <!-- FOOTER HUB -->
