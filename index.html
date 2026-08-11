@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Higher Nitec in Sport Management | ITE</title>
+    <!-- Google Fonts for Bold Athletic Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- RESET & COLOR PALETTE --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        :root {
+            --black: #000000;
+            --white: #ffffff;
+            --yellow: #FFE600; /* High-Visibility Electric Yellow */
+            --gray-100: #1a1a1a;
+            --gray-200: #262626;
+            --gray-400: #a3a3a3;
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--black);
+            color: var(--white);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        ::selection {
+            background: var(--yellow);
+            color: var(--black);
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid var(--yellow);
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 10%;
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 1.4rem;
+            letter-spacing: -0.5px;
+            text-transform: uppercase;
+        }
+
+        .logo span {
+            color: var(--yellow);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            position: relative;
+            padding-bottom: 4px;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--yellow);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--yellow);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            min-height: 90vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 0 10%;
+            border-bottom: 2px solid var(--gray-200);
+            padding-top: 100px;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            background-color: var(--yellow);
+            color: var(--black);
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            padding: 4px 12px;
+            margin-bottom: 1.5rem;
+            width: fit-content;
+        }
+
+        .hero h1 {
+            font-size: 5rem;
+            font-weight: 700;
+            line-height: 0.95;
+            letter-spacing: -2px;
+            text-transform: uppercase;
+            margin-bottom: 2rem;
+        }
+
+        .hero h1 span {
+            color: var(--black);
+            -webkit-text-stroke: 2px var(--yellow);
+        }
+
+        .hero-meta {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .meta-item {
+            border-left: 3px solid var(--yellow);
+            padding-left: 1rem;
+        }
+
+        .meta-label {
+            font-size: 0.8rem;
+            color: var(--gray-400);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .meta-value {
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        /* --- GENERAL STRUCTURE --- */
+        section {
+            padding: 6rem 10%;
+            border-bottom: 1px solid var(--gray-200);
+        }
+
+        .section-title {
+            font-size: 2.8rem;
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: -1px;
+            margin-bottom: 3rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .section-title::before {
+            content: '';
+            display: inline-block;
+            width: 12px;
+            height: 35px;
+            background-color: var(--yellow);
+        }
+
+        /* --- MODULES TABS & GRID --- */
+        .category-tab-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .cat-btn {
+            background-color: var(--gray-100);
+            border: 1px solid var(--gray-200);
+            color: var(--white);
+            padding: 1rem 2rem;
+            font-size: 1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .cat-btn.active, .cat-btn:hover {
+            background-color: var(--yellow);
+            color: var(--black);
+            border-color: var(--yellow);
+        }
+
+        .modules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .module-group {
+            display: none;
+        }
+
+        .module-group.active {
+            display: grid;
+            animation: fadeIn 0.4s ease forwards;
+        }
+
+        .module-card {
+            background-color: var(--gray-100);
+            border: 1px solid var(--gray-200);
+            padding: 2rem;
+            position: relative;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .module-card:hover {
+            border-color: var(--yellow);
+            transform: translateY(-3px);
+        }
+
+        .module-card h3 {
+            font-size: 1.3rem;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            color: var(--yellow);
+        }
+
+        .module-card p {
+            color: var(--gray-400);
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        /* --- SYLLABUS OUTCOMES & PDF --- */
+        .syllabus-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .syllabus-card {
+            background-color: var(--gray-100);
+            border: 1px solid var(--gray-200);
+            padding: 2rem;
+            border-top: 3px solid var(--yellow);
+        }
+
+        .syllabus-card h3 {
+            text-transform: uppercase;
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+
+        .syllabus-list {
+            list-style: none;
+        }
+
+        .syllabus-list li {
+            position: relative;
+            padding-left: 1.5rem;
+            margin-bottom: 0.8rem;
+            color: var(--gray-400);
+            font-size: 0.95rem;
+        }
+
+        .syllabus-list li::before {
+            content: '➔';
+            position: absolute;
+            left: 0;
+            color: var(--yellow);
+        }
+
+        .pdf-links {
+            margin-top: 1.5rem;
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .pdf-btn {
+            display: inline-block;
+            background: transparent;
+            border: 1px solid var(--yellow);
+            color: var(--yellow);
+            padding: 8px 16px;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            font-weight: 700;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .pdf-btn:hover {
+            background-color: var(--yellow);
+            color: var(--black);
+        }
+
+        /* --- REPUTABLE ENTRY REQUIREMENTS --- */
+        .requirement-box {
+            background-color: var(--gray-100);
+            border: 1px solid var(--gray-200);
+            padding: 3rem;
+        }
+
+        .req-split {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        @media (max-width: 768px) {
+            .req-split { grid-template-columns: 1fr; gap: 2rem; }
+        }
+
+        .req-title {
+            font-size: 1.4rem;
+            text-transform: uppercase;
+            border-bottom: 2px solid var(--yellow);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .req-list {
+            list-style: none;
+        }
+
+        .req-list li {
+            margin-bottom: 0.5rem;
+            color: var(--gray-400);
+        }
+
+        .req-list strong {
+            color: var(--white);
+        }
+
+        .important-note {
+            margin-top: 2rem;
+            border-left: 4px solid var(--yellow);
+            background-color: var(--gray-200);
+            padding: 1.5rem;
+        }
+
+        .important-note h4 {
+            color: var(--yellow);
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+
+        .important-note p {
+            font-size: 0.95rem;
+            color: var(--gray-400);
+        }
+
+        /* --- EVENTS TIMELINE --- */
+        .events-timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .event-card {
+            display: grid;
+            grid-template-columns: 160px 1fr;
+            background-color: var(--gray-100);
+            border: 1px solid var(--gray-200);
+            transition: var(--transition);
+        }
+
+        .event-card:hover {
+            border-color: var(--yellow);
+            transform: translateX(5px);
+        }
+
+        .event-date {
+            background-color: var(--yellow);
+            color: var(--black);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 1.5rem;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .event-date .day { font-size: 2rem; line-height: 1; }
+        .event-date .month { font-size: 0.9rem; text-transform: uppercase; }
+
+        .event-info { padding: 1.8rem 2.5rem; }
+        .event-tag { font-size: 0.75rem; text-transform: uppercase; color: var(--yellow); font-weight: 700; margin-bottom: 0.3rem; }
+        .event-title { font-size: 1.4rem; text-transform: uppercase; margin-bottom: 0.5rem; }
+        .event-desc { color: var(--gray-400); }
+
+        /* --- PATHWAYS & CAREERS --- */
+        .pathways-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        @media (max-width: 968px) {
+            .pathways-layout { grid-template-columns: 1fr; }
+        }
+
+        .pathway-col h3 {
+            font-size: 1.6rem;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.5px;
+        }
+
+        .wsd-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .wsd-item {
+            background-color: var(--gray-100);
+            border: 1px solid var(--gray-200);
+            padding: 0.8rem 1.2rem;
+            font-size: 0.9rem;
+            border-left: 3px solid var(--yellow);
+        }
+
+        .career-card {
+            background-color: var(--gray-100);
+            border: 1px solid var(--gray-200);
+            padding: 2rem;
+        }
+
+        .career-card p {
+            color: var(--gray-400);
+            margin-bottom: 1.5rem;
+        }
+
+        .tags-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .job-tag {
+            background-color: var(--gray-200);
+            border: 1px solid var(--gray-400);
+            color: var(--white);
+            padding: 6px 12px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        /* --- SCHOOL RULES --- */
+        .rules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .rule-card {
+            background-color: var(--gray-100);
+            border: 1px solid var(--gray-200);
+            padding: 2rem;
+            transition: var(--transition);
+        }
+
+        .rule-card:hover { background-color: var(--gray-200); }
+        .rule-num { color: var(--yellow); font-size: 1.2rem; font-weight: 700; margin-bottom: 0.8rem; }
+        .rule-card h3 { font-size: 1.3rem; text-transform: uppercase; margin-bottom: 0.8rem; }
+        .rule-card p { color: var(--gray-400); font-size: 0.95rem; }
+
+        /* --- FOOTER --- */
+        footer {
+            padding: 3rem 10%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--gray-400);
+            font-size: 0.85rem;
+        }
+
+        footer span { color: var(--yellow); }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGATION -->
+    <nav>
+        <div class="logo">ITE <span>//</span> SPORT MGMT</div>
+        <ul class="nav-links">
+            <li><a href="#about">Overview</a></li>
+            <li><a href="#modules">Modules</a></li>
+            <li><a href="#learning">What You'll Learn</a></li>
+            <li><a href="#entry">Entry Criteria</a></li>
+            <li><a href="#events">Events</a></li>
+            <li><a href="#pathways">Pathways & Careers</a></li>
+            <li><a href="#rules">Rules</a></li>
+        </ul>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="about">
+        <div class="hero-tag">Higher Nitec Framework</div>
+        <h1>Turn Passion<br><span>Into A Career</span></h1>
+        
+        <p style="max-width: 650px; font-size: 1.2rem; color: var(--gray-400); margin-bottom: 2rem;">
+            Turn your passion for sports into a career with this Sport Management course. Learn to plan events, design fitness programmes and deliver great service. Gain coaching and sports science skills for roles like event coordinator, instructor or coach.
+        </p>
+
+        <div class="hero-meta">
+            <div class="meta-item">
+                <div class="meta-label">Course Duration</div>
+                <div class="meta-value">24 Months</div>
+            </div>
+            <div class="meta-item">
+                <div class="meta-label">Location</div>
+                <div class="meta-value">ITE College East</div>
+            </div>
+            <div class="meta-item">
+                <div class="meta-label">Sector Placement</div>
+                <div class="meta-value">Public & Commercial Domains</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MODULES OFFERED SECTION -->
+    <section id="modules">
+        <h2 class="section-title">Modules Offered</h2>
+
+        <div class="category-tab-buttons">
+            <button class="cat-btn active" onclick="switchCategory(event, 'specialisation')">Specialisation Modules</button>
+            <button class="cat-btn" onclick="switchCategory(event, 'cluster')">Cluster Core Modules</button>
+        </div>
+
+        <!-- SPECIALISATION MODULES -->
+        <div id="specialisation" class="modules-grid module-group active">
+            
+            <div class="module-card">
+                <h3>Community & Recreation Programme Development</h3>
+                <p>On completion of the module, students will be able to design, develop and offer a range of activities and programmes in areas such as community recreation, health, wellness and education to suit a variety of participant types and needs.</p>
+            </div>
+
+            <div class="module-card">
+                <h3>Group Fitness Exercise</h3>
+                <p>On completion of the module, students should be able to design, choreograph and teach a group exercise class.</p>
+            </div>
+
+            <div class="module-card">
+                <h3>Sports & Exercise Science</h3>
+                <p>On completion of the module, students should be able to apply the knowledge of exercise physiology, biomechanics and psychology through a scientific approach to sports, exercise and physical activity.</p>
+            </div>
+
+            <div class="module-card">
+                <h3>Basic Anatomy & Physiology</h3>
+                <p>On completion of the module, students will be able to apply fundamental knowledge of the organisation, structures, functions and interrelation of the human body systems, including the skeletal, muscular, respiratory and circulatory systems, in maintaining homeostasis.</p>
+            </div>
+
+            <div class="module-card">
+                <h3>Fitness & Leisure Club Operations</h3>
+                <p>On completion of the module, students should be able to handle routine activities and facilities operations and deliver membership and customer service experience in fitness and leisure clubs.</p>
+            </div>
+
+            <div class="module-card">
+                <h3>Sports Event Management</h3>
+                <p>On completion of the module, students will be able to identify stakeholders' event objectives, conceptualise and plan and execute a sports event. Students will acquire necessary skills to manage sports event operations, prepare budgets and timelines. In addition, students will be able to conduct risk management and implement safe event measures based on the SGSafe Event Standard and perform necessary sports event evaluation.</p>
+            </div>
+
+            <div class="module-card">
+                <h3>Health & Fitness Appraisal</h3>
+                <p>On completion of the module, students should be able to perform basic pre-participation health screening and fitness assessments.</p>
+            </div>
+
+            <div class="module-card">
+                <h3>Sports Nutrition</h3>
+                <p>On completion of the module, students will be able to apply knowledge of the effects of nutritional intake on sports and exercise performance. In addition, students will be able to design and develop a personal nutrition and hydration plan based on nutritional and dietary needs or recommendations for athlete.</p>
+            </div>
+
+            <div class="module-card">
+                <h3>Fitness Testing & Programme Design</h3>
+                <p>On completion of the module, students should have an understanding of the core fitness instructor qualities, be able to assist in a health and fitness screening, design a fitness programme for participants, plan appropriate training programmes for specific needs, help participants increase their fitness levels and responses to exercise in order to give the participant a unique program to achieve their goals.</p>
+            </div>
+
+            <div class="module-card">
+                <h3>Sports Safety</h3>
+                <p>On completion of the module, students will have an overview of injury prevention in sports. Students will attain proficiency in administering first aid, CPR and the use of AED. In addition, students will learn the Workplace Safety and Health (WSH) requirements and prevailing safe management measures to ensure the safety, health and wellness of participants/customers in sports, fitness or exercise settings.</p>
+            </div>
+
+            <div class="module-card">
+                <h3>Sports Coaching</h3>
+                <p>On completion of the module, students should be able to perform routine coaching sessions by planning, conducting and reviewing practices.</p>
+            </div>
+
+            <div class="module-card">
+                <h3>Internship Programme</h3>
+                <p>On completion of the module, students should be able to apply the skills and knowledge acquired to take on a range of job scopes at the company.</p>
+            </div>
+
+        </div>
+
+        <!-- CLUSTER CORE MODULES -->
+        <div id="cluster" class="modules-grid module-group">
+            
+            <div class="module-card">
+                <h3>Fundamentals of Business Operations</h3>
+                <p>On completion of the module, students should be able to support essential business operations by differentiating the various functions in an enterprise, compute employee payroll, prepare documents to support international trade, handle monetary transactions, compute accounting equation and record business transactions in source documents.</p>
+            </div>
+
+            <div class="module-card">
+                <h3>Sales Techniques & Engagement</h3>
+                <p>On completion of the module, students should be able to apply sales techniques to sell to client needs and develop strong sales relationships.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- WHAT YOU'LL LEARN SECTION -->
+    <section id="learning">
+        <h2 class="section-title">What You'll Learn</h2>
+        <div class="syllabus-grid">
+            
+            <div class="syllabus-card">
+                <h3>Core Operations</h3>
+                <ul class="syllabus-list">
+                    <li>Organise sports events</li>
+                    <li>Carry out community recreation and activity programmes</li>
+                    <li>Carry out routine finance and general administration matters for management of sports activities</li>
+                </ul>
+            </div>
+
+            <div class="syllabus-card">
+                <h3>Fitness & Coaching</h3>
+                <ul class="syllabus-list">
+                    <li>Perform fitness testing and program design</li>
+                    <li>Assist the coach</li>
+                    <li>Conduct group exercise class</li>
+                </ul>
+            </div>
+
+            <div class="syllabus-card">
+                <h3>Safety & Relations</h3>
+                <ul class="syllabus-list">
+                    <li>Implement sport safety prevention and management</li>
+                    <li>Provide quality customer service to participants and clients of gyms, country clubs and other fitness and sports clubs and associations</li>
+                </ul>
+            </div>
+
+        </div>
+
+        <div class="pdf-links">
+            <a href="#" class="pdf-btn">Certification Requirements, Course Structure and Module Objectives [PDF, 145 KB]</a>
+            <a href="#" class="pdf-btn">General Electives and Life Skills Modules [PDF, 127 KB]</a>
+        </div>
+    </section>
+
+    <!-- ENTRY REQUIREMENTS SECTION -->
+    <section id="entry">
+        <h2 class="section-title">Entry Requirements</h2>
+        <div class="requirement-box">
+            <div class="req-split">
+                <div>
+                    <h3 class="req-title">GCE 'O' Level Route</h3>
+                    <ul class="req-list">
+                        <li>Grade <strong>1-7</strong> in English Language</li>
+                        <li>Grade <strong>1-8</strong> in Mathematics (Elementary/Additional) or Principles of Accounts*</li>
+                        <li>Grade <strong>1-7</strong> in one other subject</li>
+                    </ul>
+                    <p style="font-size: 0.8rem; color: var(--gray-400); margin-top: 1rem;">
+                        *To be eligible for selection, you must have sat for Mathematics (Elementary/Additional).
+                    </p>
+                </div>
+                <div>
+                    <h3 class="req-title">Nitec Route</h3>
+                    <p style="color: var(--gray-400);">
+                        Minimum GPA prerequisites apply for relevant Nitec graduates progressing structural tracks. 
+                    </p>
+                    <a href="#" class="pdf-btn" style="margin-top: 1rem;">View Nitec GPA Details</a>
+                </div>
+            </div>
+
+            <div class="important-note">
+                <h4>Mandatory Requirements</h4>
+                <p style="margin-bottom: 0.8rem;">
+                    <strong>Medical Fitness:</strong> Applicants for this course will have to pass a prescribed medical examination.
+                </p>
+                <p>
+                    <strong>Laptop Procurement:</strong> Students will be required to purchase a laptop for the course. This is in addition to the course fees. Financial assistance is available to eligible students under the ITE Opportunity Fund subject to terms and conditions.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CALENDAR OF EVENTS SECTION -->
+    <section id="events">
+        <h2 class="section-title">Calendar of Events</h2>
+        <div class="events-timeline">
+            <div class="event-card">
+                <div class="event-date"><span class="day">15</span><span class="month">JAN</span></div>
+                <div class="event-info">
+                    <div class="event-tag">Academic Milestone</div>
+                    <h3 class="event-title">Term 1 Orientation & Sports Carnival</h3>
+                    <p class="event-desc">Welcome session for new sport management students featuring facility tours and program onboarding.</p>
+                </div>
+            </div>
+            <div class="event-card">
+                <div class="event-date"><span class="day">22</span><span class="month">MAR</span></div>
+                <div class="event-info">
+                    <div class="event-tag">Practical Assessment</div>
+                    <h3 class="event-title">Annual Inter-College Sports Festival</h3>
+                    <p class="event-desc">Students plan, manage, and execute a live multi-sport event across campus facilities to meet learning benchmarks.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PATHWAYS & CAREER OPPORTUNITIES -->
+    <section id="pathways">
+        <h2 class="section-title">Progression & Careers</h2>
+        <div class="pathways-layout">
+            
+            <div class="pathway-col">
+                <h3>Work-Study Diploma Tracks</h3>
+                <div class="wsd-grid">
+                    <div class="wsd-item">WSDip in Community Engagement & Development</div>
+                    <div class="wsd-item">WSDip in Customer Experience Management (Aviation / Lifestyle Tracks)</div>
+                    <div class="wsd-item">WSDip in E-Commerce & Retail</div>
+                    <div class="wsd-item">WSDip in Event Management</div>
+                    <div class="wsd-item">WSDip in Fitness Management</div>
+                    <div class="wsd-item">WSDip in Lifestyle & Recreation Management</div>
+                    <div class="wsd-item">WSDip in Patient Management & Services</div>
+                    <div class="wsd-item">WSDip in Security Operations</div>
+                </div>
+                
+                <h3 style="margin-top: 2rem;">Higher Academic Targets</h3>
+                <p style="color: var(--gray-400); font-size: 0.95rem; margin-bottom: 1rem;">
+                    <strong>Technical Diploma:</strong> Graduates with a GPA of 2.0 and above may apply for progression to an ITE Technical Diploma course.
+                </p>
+                <p style="color: var(--gray-400); font-size: 0.95rem;">
+                    <strong>Polytechnic Route (From AY2027 Intake):</strong> Graduates with a net GPA of 2.5 and above may apply directly for first-year admission into related Polytechnic Diploma courses.
+                </p>
+            </div>
+
+            <div class="pathway-col">
+                <h3>Employment Landscape</h3>
+                <div class="career-card">
+                    <p>
+                        Higher Nitec in Sport Management graduates can work in gyms, clubs, fitness centres, sports clubs, and national sports organisations. Employment spans both public and commercial domains. Career advancement prospects improve steadily as graduates acquire field experience and upgrade skills.
+                    </p>
+                    <h4 style="text-transform: uppercase; font-size: 0.85rem; margin-bottom: 0.8rem;">Common Job Titles:</h4>
+                    <div class="tags-container">
+                        <span class="job-tag">Sports & Fitness Executive</span>
+                        <span class="job-tag">Recreational Assistant</span>
+                        <span class="job-tag">Fitness Assistant</span>
+                        <span class="job-tag">Sports Event Coordinator</span>
+                        <span class="job-tag">Instructor / Coach</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SCHOOL RULES SECTION -->
+    <section id="rules">
+        <h2 class="section-title">School Rules & Conduct</h2>
+        <div class="rules-grid">
+            <div class="rule-card">
+                <div class="rule-num">RULE 01</div>
+                <h3>Dress Code & Attire</h3>
+                <p>Official ITE sports polo shirt, black athletic shorts/pants, and appropriate covered sports shoes are mandatory during practicals and operational modules.</p>
+            </div>
+            <div class="rule-card">
+                <div class="rule-num">RULE 02</div>
+                <h3>Punctuality & Attendance</h3>
+                <p>A minimum of 85% attendance is required to pass each module. Late arrivals past 15 minutes without valid reason will be flagged.</p>
+            </div>
+            <div class="rule-card">
+                <div class="rule-num">RULE 03</div>
+                <h3>Equipment Management</h3>
+                <p>All training, sports, and media equipment signed out must be checked, sanitized, and returned promptly to the storage facility.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div>© Higher Nitec in Sport Management Program Info.</div>
+        <div><span>Institute of Technical Education</span>, Singapore</div>
+    </footer>
+
+    <!-- INTERACTIVE CATEGORY TAB SWITCHER -->
+    <script>
+        function switchCategory(evt, categoryId) {
+            const groups = document.getElementsByClassName("module-group");
+            for (let i = 0; i < groups.length; i++) {
+                groups[i].classList.remove("active");
+            }
+
+            const buttons = document.getElementsByClassName("cat-btn");
+            for (let i = 0; i < buttons.length; i++) {
+                buttons[i].classList.remove("active");
+            }
+
+            document.getElementById(categoryId).classList.add("active");
+            evt.currentTarget.classList.add("active");
+        }
+    </script>
+</body>
+</html>
